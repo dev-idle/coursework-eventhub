@@ -35,7 +35,6 @@ The admin app continues the Logbook Exercise 3 event tracker.
 - Show QR code, in an event's More options menu, shows the event and its
   sessions as a QR code [4] that any phone camera reads as text, with no app
   needed.
-- Tap a contact email or phone number to open the email app or the dialer.
 - From Exercise 3: event cards under month headings, statuses that complete
   events once they end, editing, deleting with Undo, selecting several events,
   light and dark themes and two columns in landscape.
@@ -131,9 +130,6 @@ The user app reads the events that EventHub Admin uploads.
 - Favorite events, starred on the cards or the details. They are kept in
   SQLite on the phone with all their details, so they still show offline, and
   they follow the cloud, so an event the admin deletes leaves them.
-- Tap a contact email or phone number to open the email app [11] or the dialer
-  [12]. The app declares both for Android 11 and later, which hides apps that
-  are not declared [13].
 - Light and dark themes, as in the admin app.
 
 ## Build and run
@@ -165,7 +161,7 @@ submitted ZIP file rather than the repository.
 
 - Visual Studio 2026 with the .NET MAUI workload, or the .NET 10 SDK with the
   `maui` and `android` workloads.
-- FirebaseDatabase.net 5.0.0 [14] and sqlite-net-pcl 1.11.285 [15].
+- FirebaseDatabase.net 5.0.0 [11] and sqlite-net-pcl 1.11.285 [12].
 
 Open `EventHub/EventHub.slnx` in Visual Studio, choose an Android emulator and
 run, or from the command line:
@@ -244,7 +240,7 @@ sqlite-net-pcl for the favorites, as the brief's `DatabaseService` does.
 | `MenuChoice.cs`            | One choice in a filter's menu                   |
 | `AppColors.cs`             | Theme colors for code-behind                    |
 
-Icons are from Material Symbols and Icons [16].
+Icons are from Material Symbols and Icons [13].
 
 ## Sources
 
@@ -265,13 +261,7 @@ Icons are from Material Symbols and Icons [16].
    https://firebase.google.com/docs/database/android/read-and-write
 10. Firebase. Understand Firebase Realtime Database Security Rules.
     https://firebase.google.com/docs/database/security
-11. Microsoft Learn. Email.
-    https://learn.microsoft.com/en-us/dotnet/maui/platform-integration/communication/email
-12. Microsoft Learn. Phone dialer.
-    https://learn.microsoft.com/en-us/dotnet/maui/platform-integration/communication/phone-dialer
-13. Android Developers. Package visibility filtering on Android.
-    https://developer.android.com/training/package-visibility
-14. FirebaseDatabase.net.
+11. FirebaseDatabase.net.
     https://github.com/step-up-labs/firebase-database-dotnet
-15. sqlite-net. https://github.com/praeclarum/sqlite-net
-16. Google. Material Symbols and Icons. https://fonts.google.com/icons
+12. sqlite-net. https://github.com/praeclarum/sqlite-net
+13. Google. Material Symbols and Icons. https://fonts.google.com/icons

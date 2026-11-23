@@ -213,13 +213,12 @@
                         tools:text="Google UK" />
                 </LinearLayout>
 
-                <!-- Contact rows are hidden when empty; tapping one sends an email or calls. -->
+                <!-- Contact rows are hidden when empty. -->
                 <LinearLayout
                     android:id="@+id/contact_email_row"
                     style="@style/Widget.EventHubAdmin.DetailRow"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="?attr/selectableItemBackground"
                     android:visibility="gone"
                     tools:visibility="visible">
 
@@ -246,7 +245,6 @@
                     style="@style/Widget.EventHubAdmin.DetailRow"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="?attr/selectableItemBackground"
                     android:visibility="gone"
                     tools:visibility="visible">
 
