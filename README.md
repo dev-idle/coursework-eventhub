@@ -124,12 +124,9 @@ The user app reads the events that EventHub Admin uploads.
 - The events from the cloud as cards under month headings, updated while the
   app is open when the admin uploads changes.
 - Search by name and description with the admin app's rule, and filters for
-  favorites, date, type and status.
+  date, type and status.
 - An event's details and sessions, with a search of the sessions, and each
   session in full.
-- Favorite events, starred on the cards or the details. They are kept in
-  SQLite on the phone with all their details, so they still show offline, and
-  they follow the cloud, so an event the admin deletes leaves them.
 - Light and dark themes, as in the admin app.
 
 ## Build and run
@@ -161,7 +158,7 @@ submitted ZIP file rather than the repository.
 
 - Visual Studio 2026 with the .NET MAUI workload, or the .NET 10 SDK with the
   `maui` and `android` workloads.
-- FirebaseDatabase.net 5.0.0 [11] and sqlite-net-pcl 1.11.285 [12].
+- FirebaseDatabase.net 5.0.0 [11].
 
 Open `EventHub/EventHub.slnx` in Visual Studio, choose an Android emulator and
 run, or from the command line:
@@ -186,8 +183,7 @@ whole `/events` node with one `setValue` instead, and edits and deletions
 replace the old copy.
 
 The user app follows the module's .NET MAUI brief: a `FirebaseClient` that
-reads the events and listens for changes with `AsObservable`, and
-sqlite-net-pcl for the favorites, as the brief's `DatabaseService` does.
+reads the events and listens for changes with `AsObservable`.
 
 ## Project structure
 
@@ -226,8 +222,8 @@ sqlite-net-pcl for the favorites, as the brief's `DatabaseService` does.
 
 | File                       | Purpose                                         |
 | -------------------------- | ----------------------------------------------- |
-| `MainPage.xaml`            | Event list, search, filters and offline notice  |
-| `EventDetailsPage.xaml`    | One event in full, with its favorite star       |
+| `MainPage.xaml`            | Event list, search and filters                  |
+| `EventDetailsPage.xaml`    | One event in full                               |
 | `SessionsPage.xaml`        | An event's sessions, with a search              |
 | `SessionDetailsPage.xaml`  | One session in full                             |
 | `Event.cs`, `Session.cs`   | Models read from Firebase                       |
@@ -235,12 +231,10 @@ sqlite-net-pcl for the favorites, as the brief's `DatabaseService` does.
 | `SessionCard.cs`           | A session as its card shows it                  |
 | `MonthGroup.cs`            | The cards of one month                          |
 | `Search.cs`                | The search rule shared with the admin app       |
-| `Favorite.cs`              | A favorite event kept with all its details      |
-| `FavoriteDatabase.cs`      | Favorites in SQLite                             |
 | `MenuChoice.cs`            | One choice in a filter's menu                   |
 | `AppColors.cs`             | Theme colors for code-behind                    |
 
-Icons are from Material Symbols and Icons [13].
+Icons are from Material Symbols and Icons [12].
 
 ## Sources
 
@@ -263,5 +257,4 @@ Icons are from Material Symbols and Icons [13].
     https://firebase.google.com/docs/database/security
 11. FirebaseDatabase.net.
     https://github.com/step-up-labs/firebase-database-dotnet
-12. sqlite-net. https://github.com/praeclarum/sqlite-net
-13. Google. Material Symbols and Icons. https://fonts.google.com/icons
+12. Google. Material Symbols and Icons. https://fonts.google.com/icons
