@@ -20,9 +20,10 @@ The admin app continues the Logbook Exercise 3 event tracker.
 - Sign in with the admin's Firebase account [1]. Firebase keeps the account
   between launches, and Sign out is in the More options menu.
 - Events with a name, date, start and end time, location, organizer, type and
-  status, plus an optional description, contact email and contact phone. A
-  review screen shows the event before it is saved, with Edit to go back to
-  the form.
+  status, plus an optional description, contact email and contact phone. The
+  organizer field suggests the organizers of the saved events, so one
+  organizer keeps one spelling. A review screen shows the event before it is
+  saved, with Edit to go back to the form.
 - Sessions for each event, with a name, start and end time, type, and an
   optional speaker, room and description. Each event card shows its number of
   sessions, and deleting an event deletes its sessions.
