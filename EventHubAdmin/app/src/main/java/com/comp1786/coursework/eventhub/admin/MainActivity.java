@@ -163,9 +163,15 @@ public class MainActivity extends AppCompatActivity implements EventAdapter.OnEv
     @Override
     protected void onStart() {
         super.onStart();
-        opening = false;
         // Reloads the saved events, whose states and countdowns change as time passes.
         showEvents();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Reset here, as going back quickly resumes this screen without starting it again.
+        opening = false;
     }
 
     @Override

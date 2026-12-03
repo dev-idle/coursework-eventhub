@@ -148,8 +148,9 @@ public class AddEditEventActivity extends AppCompatActivity {
     }
 
     @Override
-    protected void onStart() {
-        super.onStart();
+    protected void onResume() {
+        super.onResume();
+        // Reset here, as going back quickly resumes this screen without starting it again.
         opening = false;
     }
 

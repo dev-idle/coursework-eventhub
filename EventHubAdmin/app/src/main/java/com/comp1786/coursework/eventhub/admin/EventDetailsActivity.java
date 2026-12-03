@@ -128,9 +128,15 @@ public class EventDetailsActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        opening = false;
         // Reloads the event, which may have been edited or have ended since it was shown.
         showEvent();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Reset here, as going back quickly resumes this screen without starting it again.
+        opening = false;
     }
 
     @Override
