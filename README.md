@@ -138,7 +138,7 @@ and the admin app reads its settings from
 
 ### EventHub Admin
 
-- Android Studio with its bundled JDK, AGP 9.5.1 and Gradle 9.6.0.
+- Android Studio with its bundled JDK, AGP 9.5.3 and Gradle 9.6.0.
 - minSdk 33, targetSdk 37, Java 11.
 - Firebase Authentication 25.0.0, Firebase Realtime Database 23.0.0 and ZXing
   core 3.5.4.
