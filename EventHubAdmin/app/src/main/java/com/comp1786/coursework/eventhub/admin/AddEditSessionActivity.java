@@ -347,7 +347,6 @@ public class AddEditSessionActivity extends AppCompatActivity {
         return input.getText() == null ? "" : input.getText().toString();
     }
 
-    /** Clears a field's error once the user edits it. */
     /** Shows how long the session lasts under the end time once both times are valid. */
     private void showLength() {
         EventValidator.Result<LocalTime> start =
@@ -363,6 +362,7 @@ public class AddEditSessionActivity extends AppCompatActivity {
                 ? getString(R.string.end_time_next_day, length) : length);
     }
 
+    /** Clears a field's error once the user edits it. */
     private final class InputWatcher implements TextWatcher {
 
         private final TextInputLayout layout;
