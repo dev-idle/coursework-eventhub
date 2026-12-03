@@ -20,9 +20,10 @@ The admin app continues the Logbook Exercise 3 event tracker.
 - Sign in with the admin's Firebase account [1]. Firebase keeps the account
   between launches, and Sign out is in the More options menu.
 - Events with a name, date, start and end time, location, organizer, type and
-  status, plus an optional description, contact email and contact phone. A
-  review screen shows the event before it is saved, with Edit to go back to
-  the form.
+  status, plus an optional description, contact email and contact phone. The
+  organizer field suggests the organizers of the saved events, so one
+  organizer keeps one spelling. A review screen shows the event before it is
+  saved, with Edit to go back to the form.
 - Sessions for each event, with a name, start and end time, type, and an
   optional speaker, room and description. Each event card shows its number of
   sessions, and deleting an event deletes its sessions.
@@ -35,7 +36,6 @@ The admin app continues the Logbook Exercise 3 event tracker.
 - Show QR code, in an event's More options menu, shows the event and its
   sessions as a QR code [4] that any phone camera reads as text, with no app
   needed.
-- Tap a contact email or phone number to open the email app or the dialer.
 - From Exercise 3: event cards under month headings, statuses that complete
   events once they end, editing, deleting with Undo, selecting several events,
   light and dark themes and two columns in landscape.
@@ -125,15 +125,9 @@ The user app reads the events that EventHub Admin uploads.
 - The events from the cloud as cards under month headings, updated while the
   app is open when the admin uploads changes.
 - Search by name and description with the admin app's rule, and filters for
-  favorites, date, type and status.
+  date, type and status.
 - An event's details and sessions, with a search of the sessions, and each
   session in full.
-- Favorite events, starred on the cards or the details. They are kept in
-  SQLite on the phone with all their details, so they still show offline, and
-  they follow the cloud, so an event the admin deletes leaves them.
-- Tap a contact email or phone number to open the email app [11] or the dialer
-  [12]. The app declares both for Android 11 and later, which hides apps that
-  are not declared [13].
 - Light and dark themes, as in the admin app.
 
 ## Build and run
@@ -145,7 +139,7 @@ and the admin app reads its settings from
 
 ### EventHub Admin
 
-- Android Studio with its bundled JDK, AGP 9.5.1 and Gradle 9.6.0.
+- Android Studio with its bundled JDK, AGP 9.5.3 and Gradle 9.6.0.
 - minSdk 33, targetSdk 37, Java 11.
 - Firebase Authentication 25.0.0, Firebase Realtime Database 23.0.0 and ZXing
   core 3.5.4.
@@ -165,7 +159,7 @@ submitted ZIP file rather than the repository.
 
 - Visual Studio 2026 with the .NET MAUI workload, or the .NET 10 SDK with the
   `maui` and `android` workloads.
-- FirebaseDatabase.net 5.0.0 [14] and sqlite-net-pcl 1.11.285 [15].
+- FirebaseDatabase.net 5.0.0 [11].
 
 Open `EventHub/EventHub.slnx` in Visual Studio, choose an Android emulator and
 run, or from the command line:
@@ -190,8 +184,7 @@ whole `/events` node with one `setValue` instead, and edits and deletions
 replace the old copy.
 
 The user app follows the module's .NET MAUI brief: a `FirebaseClient` that
-reads the events and listens for changes with `AsObservable`, and
-sqlite-net-pcl for the favorites, as the brief's `DatabaseService` does.
+reads the events and listens for changes with `AsObservable`.
 
 ## Project structure
 
@@ -230,8 +223,8 @@ sqlite-net-pcl for the favorites, as the brief's `DatabaseService` does.
 
 | File                       | Purpose                                         |
 | -------------------------- | ----------------------------------------------- |
-| `MainPage.xaml`            | Event list, search, filters and offline notice  |
-| `EventDetailsPage.xaml`    | One event in full, with its favorite star       |
+| `MainPage.xaml`            | Event list, search and filters                  |
+| `EventDetailsPage.xaml`    | One event in full                               |
 | `SessionsPage.xaml`        | An event's sessions, with a search              |
 | `SessionDetailsPage.xaml`  | One session in full                             |
 | `Event.cs`, `Session.cs`   | Models read from Firebase                       |
@@ -239,12 +232,10 @@ sqlite-net-pcl for the favorites, as the brief's `DatabaseService` does.
 | `SessionCard.cs`           | A session as its card shows it                  |
 | `MonthGroup.cs`            | The cards of one month                          |
 | `Search.cs`                | The search rule shared with the admin app       |
-| `Favorite.cs`              | A favorite event kept with all its details      |
-| `FavoriteDatabase.cs`      | Favorites in SQLite                             |
 | `MenuChoice.cs`            | One choice in a filter's menu                   |
 | `AppColors.cs`             | Theme colors for code-behind                    |
 
-Icons are from Material Symbols and Icons [16].
+Icons are from Material Symbols and Icons [12].
 
 ## Sources
 
@@ -265,13 +256,6 @@ Icons are from Material Symbols and Icons [16].
    https://firebase.google.com/docs/database/android/read-and-write
 10. Firebase. Understand Firebase Realtime Database Security Rules.
     https://firebase.google.com/docs/database/security
-11. Microsoft Learn. Email.
-    https://learn.microsoft.com/en-us/dotnet/maui/platform-integration/communication/email
-12. Microsoft Learn. Phone dialer.
-    https://learn.microsoft.com/en-us/dotnet/maui/platform-integration/communication/phone-dialer
-13. Android Developers. Package visibility filtering on Android.
-    https://developer.android.com/training/package-visibility
-14. FirebaseDatabase.net.
+11. FirebaseDatabase.net.
     https://github.com/step-up-labs/firebase-database-dotnet
-15. sqlite-net. https://github.com/praeclarum/sqlite-net
-16. Google. Material Symbols and Icons. https://fonts.google.com/icons
+12. Google. Material Symbols and Icons. https://fonts.google.com/icons

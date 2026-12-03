@@ -166,10 +166,14 @@
                 android:layout_marginTop="@dimen/space_small"
                 android:hint="@string/label_organizer">
 
-                <com.google.android.material.textfield.TextInputEditText
+                <!-- AddEditEventActivity suggests the organizers of the saved events. -->
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/organizer_input"
+                    style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:completionThreshold="1"
+                    android:dropDownAnchor="@id/organizer_layout"
                     android:imeOptions="actionNext|flagNoExtractUi"
                     android:importantForAutofill="no"
                     android:inputType="textCapWords"

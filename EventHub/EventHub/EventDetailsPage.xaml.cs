@@ -1,25 +1,21 @@
-using Microsoft.Maui.Controls.Shapes;
-
 namespace EventHub
 {
     public partial class EventDetailsPage : ContentPage
     {
         private readonly EventCard card;
-        private readonly FavoriteDatabase favorites;
-        private bool isFavorite;
+        private bool opening;
 
         // The card that was tapped, so the details show the status it showed
-        public EventDetailsPage(EventCard card, FavoriteDatabase favorites)
+        public EventDetailsPage(EventCard card)
         {
             InitializeComponent();
             this.card = card;
-            this.favorites = favorites;
-            isFavorite = favorites.IsFavorite(card.Event.Key);
         }
 
         protected override void OnAppearing()
         {
             base.OnAppearing();
+            opening = false;
             // The colors come from the theme, so the event is shown again when it changes
             Application.Current!.RequestedThemeChanged += OnThemeChanged;
             ShowEvent();
@@ -41,60 +37,18 @@ namespace EventHub
             await Navigation.PopAsync();
         }
 
-        private void OnFavoriteTapped(object? sender, TappedEventArgs e)
-        {
-            isFavorite = favorites.ToggleEvent(card.Event);
-            ShowFavorite();
-            SemanticScreenReader.Announce(isFavorite ? "Added to favorites" : "Removed from favorites");
-        }
-
-        // A filled star once the event is a favorite, and an outlined one otherwise
-        private void ShowFavorite()
-        {
-            favoriteIcon.Data = (Geometry)Application.Current!.Resources[isFavorite ? "IconStar" : "IconStarOutline"];
-            favoriteIcon.Fill = new SolidColorBrush(AppColors.Get(isFavorite ? "Primary" : "OnSurface"));
-            SemanticProperties.SetDescription(favoriteButton,
-                isFavorite ? "Remove from favorites" : "Add to favorites");
-        }
-
         private async void OnSessionsTapped(object? sender, TappedEventArgs e)
         {
-            if (card.Event.Sessions.Count > 0)
+            if (!opening && card.Event.Sessions.Count > 0)
             {
+                opening = true;
                 await Navigation.PushAsync(new SessionsPage(card.Event));
-            }
-        }
-
-        // Opens the email app with the organizer's address filled in
-        private async void OnEmailTapped(object? sender, TappedEventArgs e)
-        {
-            if (Email.Default.IsComposeSupported)
-            {
-                await Email.Default.ComposeAsync(new EmailMessage { To = [card.Event.ContactEmail] });
-            }
-            else
-            {
-                await DisplayAlertAsync("No email app", "Install an email app to write to the organizer.", "OK");
-            }
-        }
-
-        // Opens the dialer with the number filled in, so the user decides to call
-        private async void OnPhoneTapped(object? sender, TappedEventArgs e)
-        {
-            if (PhoneDialer.Default.IsSupported)
-            {
-                PhoneDialer.Default.Open(card.Event.ContactPhone);
-            }
-            else
-            {
-                await DisplayAlertAsync("No phone app", "This device can't make phone calls.", "OK");
             }
         }
 
         private void ShowEvent()
         {
             Event shown = card.Event;
-            ShowFavorite();
             nameLabel.Text = shown.Name;
             nameLabel.TextDecorations = card.NameDecorations;
             nameLabel.TextColor = card.TextColor;

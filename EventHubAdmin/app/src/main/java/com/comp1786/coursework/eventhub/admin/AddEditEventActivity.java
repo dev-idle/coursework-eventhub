@@ -1,6 +1,7 @@
 package com.comp1786.coursework.eventhub.admin;
 
 import android.content.Intent;
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextUtils;
@@ -24,6 +25,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.time.Duration;
@@ -74,7 +76,7 @@ public class AddEditEventActivity extends AppCompatActivity {
     private DropdownField startTimeInput;
     private DropdownField endTimeInput;
     private EditText locationInput;
-    private EditText organizerInput;
+    private MaterialAutoCompleteTextView organizerInput;
     private EditText contactEmailInput;
     private EditText contactPhoneInput;
     private DropdownField typeInput;
@@ -129,6 +131,8 @@ public class AddEditEventActivity extends AppCompatActivity {
         buildTypeMenu();
         buildTimeMenus();
         buildStatusMenu();
+        // Saved organizers are suggested while typing, so one organizer keeps one spelling.
+        organizerInput.setSimpleItems(database.getOrganizers().toArray(new String[0]));
         eventToEdit = getIntent().getSerializableExtra(EXTRA_EVENT, Event.class);
         if (eventToEdit != null) {
             setTitle(R.string.title_edit_event);
@@ -148,8 +152,9 @@ public class AddEditEventActivity extends AppCompatActivity {
     }
 
     @Override
-    protected void onStart() {
-        super.onStart();
+    protected void onResume() {
+        super.onResume();
+        // Reset here, as going back quickly resumes this screen without starting it again.
         opening = false;
     }
 
@@ -308,7 +313,7 @@ public class AddEditEventActivity extends AppCompatActivity {
         buildEndMenu(selectedStartTime);
         endTimeInput.setText(EventTimes.format(event.getEndTime()), false);
         locationInput.setText(event.getLocation());
-        organizerInput.setText(event.getOrganizer());
+        organizerInput.setText(event.getOrganizer(), false);
         contactEmailInput.setText(event.getContactEmail());
         contactPhoneInput.setText(event.getContactPhone());
         selectedType = event.getType();
@@ -413,6 +418,9 @@ public class AddEditEventActivity extends AppCompatActivity {
         for (TextInputLayout layout : allLayouts()) {
             if (layout.getError() != null) {
                 layout.getEditText().requestFocus();
+                // A field that already has the focus would not scroll into view by itself.
+                layout.requestRectangleOnScreen(
+                        new Rect(0, 0, layout.getWidth(), layout.getHeight()));
                 return;
             }
         }

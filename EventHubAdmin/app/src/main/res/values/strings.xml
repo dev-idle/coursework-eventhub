@@ -121,10 +121,6 @@
     <string name="button_edit">Edit</string>
     <string name="button_save_event">Save event</string>
     <string name="button_save_changes">Save changes</string>
-    <!-- Accessibility actions on the contact rows of the details screen -->
-    <string name="action_send_email">Send email</string>
-    <string name="action_call">Call</string>
-    <string name="error_no_app">No app on this device can do this</string>
 
     <string name="discard_title">Discard this event?</string>
     <string name="discard_message">The details you entered will be lost.</string>

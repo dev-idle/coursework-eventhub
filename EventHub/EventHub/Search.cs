@@ -5,8 +5,9 @@ namespace EventHub
     {
         public static bool StartsWord(string text, string search)
         {
-            return text.StartsWith(search, StringComparison.OrdinalIgnoreCase)
-                || text.Contains(" " + search, StringComparison.OrdinalIgnoreCase);
+            // A space goes first and line breaks become spaces, so every word follows a space
+            string words = " " + text.Replace('\n', ' ');
+            return words.Contains(" " + search, StringComparison.OrdinalIgnoreCase);
         }
     }
 }

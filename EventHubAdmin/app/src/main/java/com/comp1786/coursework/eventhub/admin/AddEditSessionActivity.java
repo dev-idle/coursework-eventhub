@@ -1,6 +1,7 @@
 package com.comp1786.coursework.eventhub.admin;
 
 import android.content.Intent;
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -316,6 +317,9 @@ public class AddEditSessionActivity extends AppCompatActivity {
         for (TextInputLayout layout : allLayouts()) {
             if (layout.getError() != null) {
                 layout.getEditText().requestFocus();
+                // A field that already has the focus would not scroll into view by itself.
+                layout.requestRectangleOnScreen(
+                        new Rect(0, 0, layout.getWidth(), layout.getHeight()));
                 return;
             }
         }
@@ -328,6 +332,8 @@ public class AddEditSessionActivity extends AppCompatActivity {
             finish();
             return;
         }
+        // A second tap before the screen closes would save the session twice.
+        saveButton.setEnabled(false);
         if (id == Session.NO_ID) {
             database.insertSession(session);
         } else {
@@ -341,7 +347,6 @@ public class AddEditSessionActivity extends AppCompatActivity {
         return input.getText() == null ? "" : input.getText().toString();
     }
 
-    /** Clears a field's error once the user edits it. */
     /** Shows how long the session lasts under the end time once both times are valid. */
     private void showLength() {
         EventValidator.Result<LocalTime> start =
@@ -357,6 +362,7 @@ public class AddEditSessionActivity extends AppCompatActivity {
                 ? getString(R.string.end_time_next_day, length) : length);
     }
 
+    /** Clears a field's error once the user edits it. */
     private final class InputWatcher implements TextWatcher {
 
         private final TextInputLayout layout;

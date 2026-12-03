@@ -6,7 +6,7 @@
              Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="64,*">
-        <Grid ColumnDefinitions="Auto,*,Auto" Padding="4,0">
+        <Grid ColumnDefinitions="Auto,*" Padding="4,0">
             <Grid Style="{StaticResource IconButton}" SemanticProperties.Description="Back">
                 <Grid.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnBackTapped" />
@@ -17,13 +17,6 @@
                    Text="Event details"
                    Style="{StaticResource BarTitle}"
                    SemanticProperties.HeadingLevel="Level1" />
-            <!-- Adds the event to the favorites, or takes it off -->
-            <Grid x:Name="favoriteButton" Grid.Column="2" Style="{StaticResource IconButton}">
-                <Grid.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnFavoriteTapped" />
-                </Grid.GestureRecognizers>
-                <Path x:Name="favoriteIcon" Style="{StaticResource BarIcon}" />
-            </Grid>
         </Grid>
 
         <ScrollView Grid.Row="1">
@@ -63,20 +56,14 @@
                             <Path Data="{StaticResource IconPerson}" Style="{StaticResource Icon}" />
                             <Label x:Name="organizerLabel" Grid.Column="1" Style="{StaticResource DetailValue}" />
                         </Grid>
-                        <!-- The contact details are optional, so their rows hide when empty, and open the email app or the dialer -->
-                        <Grid x:Name="emailRow" Style="{StaticResource DetailRow}" SemanticProperties.Hint="Opens your email app">
-                            <Grid.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnEmailTapped" />
-                            </Grid.GestureRecognizers>
+                        <!-- The contact details are optional, so their rows hide when empty -->
+                        <Grid x:Name="emailRow" Style="{StaticResource DetailRow}">
                             <Path Data="{StaticResource IconEmail}" Style="{StaticResource Icon}" />
-                            <Label x:Name="emailLabel" Grid.Column="1" Style="{StaticResource DetailLink}" />
+                            <Label x:Name="emailLabel" Grid.Column="1" Style="{StaticResource DetailValue}" />
                         </Grid>
-                        <Grid x:Name="phoneRow" Style="{StaticResource DetailRow}" SemanticProperties.Hint="Opens the phone dialer">
-                            <Grid.GestureRecognizers>
-                                <TapGestureRecognizer Tapped="OnPhoneTapped" />
-                            </Grid.GestureRecognizers>
+                        <Grid x:Name="phoneRow" Style="{StaticResource DetailRow}">
                             <Path Data="{StaticResource IconPhone}" Style="{StaticResource Icon}" />
-                            <Label x:Name="phoneLabel" Grid.Column="1" Style="{StaticResource DetailLink}" />
+                            <Label x:Name="phoneLabel" Grid.Column="1" Style="{StaticResource DetailValue}" />
                         </Grid>
                     </VerticalStackLayout>
                 </Border>

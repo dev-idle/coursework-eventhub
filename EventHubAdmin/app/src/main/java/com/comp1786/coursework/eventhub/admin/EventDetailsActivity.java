@@ -1,9 +1,7 @@
 package com.comp1786.coursework.eventhub.admin;
 
-import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.graphics.Bitmap;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -11,7 +9,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
@@ -24,10 +21,8 @@ import androidx.appcompat.widget.ListPopupWindow;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 
 import com.google.android.material.appbar.MaterialToolbar;
-import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 
@@ -126,7 +121,6 @@ public class EventDetailsActivity extends AppCompatActivity {
         if (reviewEvent != null) {
             showReviewBar(reviewEvent.getId() == Event.NO_ID);
         } else {
-            enableContactRows();
             sessionsCard.setOnClickListener(v -> openSessions());
         }
     }
@@ -134,9 +128,15 @@ public class EventDetailsActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        opening = false;
         // Reloads the event, which may have been edited or have ended since it was shown.
         showEvent();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Reset here, as going back quickly resumes this screen without starting it again.
+        opening = false;
     }
 
     @Override
@@ -240,33 +240,6 @@ public class EventDetailsActivity extends AppCompatActivity {
             setResult(RESULT_OK, new Intent().putExtra(EXTRA_REVIEW_EVENT, reviewEvent));
             finish();
         });
-    }
-
-    /** Lets the contact rows of a saved event open an email or the dialer, colored as links. */
-    private void enableContactRows() {
-        int linkColor = MaterialColors.getColor(contactEmailText,
-                androidx.appcompat.R.attr.colorPrimary);
-        contactEmailText.setTextColor(linkColor);
-        contactPhoneText.setTextColor(linkColor);
-        contactEmailRow.setOnClickListener(v -> openContact(new Intent(Intent.ACTION_SENDTO,
-                Uri.fromParts("mailto", event.getContactEmail(), null))));
-        contactPhoneRow.setOnClickListener(v -> openContact(new Intent(Intent.ACTION_DIAL,
-                Uri.fromParts("tel", event.getContactPhone(), null))));
-        // TalkBack says "Double-tap to send email" rather than "to activate".
-        ViewCompat.replaceAccessibilityAction(contactEmailRow,
-                AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK,
-                getString(R.string.action_send_email), null);
-        ViewCompat.replaceAccessibilityAction(contactPhoneRow,
-                AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK,
-                getString(R.string.action_call), null);
-    }
-
-    private void openContact(Intent intent) {
-        try {
-            startActivity(intent);
-        } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, R.string.error_no_app, Toast.LENGTH_SHORT).show();
-        }
     }
 
     private void openEditEvent() {
