@@ -366,8 +366,8 @@ public class EventDatabase extends SQLiteOpenHelper {
         String start = text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
         List<String> matches = new ArrayList<>();
         for (String column : columns) {
-            matches.add(column + " LIKE ? ESCAPE '\\' OR " + column + " LIKE ? ESCAPE '\\'");
-            args.add(start + "%");
+            // A space goes first and line breaks become spaces, so every word follows a space.
+            matches.add("' ' || REPLACE(" + column + ", char(10), ' ') LIKE ? ESCAPE '\\'");
             args.add("% " + start + "%");
         }
         conditions.add("(" + String.join(" OR ", matches) + ")");
