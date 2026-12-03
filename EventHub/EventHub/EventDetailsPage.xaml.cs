@@ -3,6 +3,7 @@ namespace EventHub
     public partial class EventDetailsPage : ContentPage
     {
         private readonly EventCard card;
+        private bool opening;
 
         // The card that was tapped, so the details show the status it showed
         public EventDetailsPage(EventCard card)
@@ -14,6 +15,7 @@ namespace EventHub
         protected override void OnAppearing()
         {
             base.OnAppearing();
+            opening = false;
             // The colors come from the theme, so the event is shown again when it changes
             Application.Current!.RequestedThemeChanged += OnThemeChanged;
             ShowEvent();
@@ -37,8 +39,9 @@ namespace EventHub
 
         private async void OnSessionsTapped(object? sender, TappedEventArgs e)
         {
-            if (card.Event.Sessions.Count > 0)
+            if (!opening && card.Event.Sessions.Count > 0)
             {
+                opening = true;
                 await Navigation.PushAsync(new SessionsPage(card.Event));
             }
         }
