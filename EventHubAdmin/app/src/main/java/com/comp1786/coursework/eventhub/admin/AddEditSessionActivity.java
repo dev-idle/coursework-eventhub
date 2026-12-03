@@ -332,6 +332,8 @@ public class AddEditSessionActivity extends AppCompatActivity {
             finish();
             return;
         }
+        // A second tap before the screen closes would save the session twice.
+        saveButton.setEnabled(false);
         if (id == Session.NO_ID) {
             database.insertSession(session);
         } else {
